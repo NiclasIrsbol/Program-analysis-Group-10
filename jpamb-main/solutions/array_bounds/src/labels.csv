@@ -61,3 +61,7 @@ jpamb.cases.ArrayBoundsProject.safeNestedRefinement:(II)I,*,safe,nested equality
 jpamb.cases.ArrayBoundsProject.unsafeNestedRefinement:(II)I,*,faulty,nested equality permits j == length
 jpamb.cases.ArrayBoundsProject.safeAliasGuard:(I)I,*,safe,guard on alias j also bounds i
 jpamb.cases.ArrayBoundsProject.unsafeAliasGuard:(I)I,*,faulty,guard on decremented alias does not bound i
+jpamb.cases.ArrayBoundsProject.safeLoopSum:([I)I,*,safe,loop reads array[i] while i < length
+jpamb.cases.ArrayBoundsProject.unsafeLoopSum:([I)I,*,faulty,loop bound i <= length permits i == length
+jpamb.cases.ArrayBoundsProject.safeEmptyArrayGuard:([I)I,*,safe,array[0] guarded by length > 0
+jpamb.cases.ArrayBoundsProject.unsafeEmptyArray:([I)I,*,faulty,array[0] on an empty array

@@ -32,3 +32,7 @@ jpamb.cases.ArrayBoundsProject.safeNestedRefinement:(II)I|SAFE|0|10 success|0 fa
 jpamb.cases.ArrayBoundsProject.unsafeNestedRefinement:(II)I|FAULT_FOUND|10|9 success|1 failure
 jpamb.cases.ArrayBoundsProject.safeAliasGuard:(I)I|SAFE|0|10 success|0 failure
 jpamb.cases.ArrayBoundsProject.unsafeAliasGuard:(I)I|FAULT_FOUND|10|9 success|1 failure
+jpamb.cases.ArrayBoundsProject.safeLoopSum:([I)I|SAFE|10|2 success|0 failure
+jpamb.cases.ArrayBoundsProject.unsafeLoopSum:([I)I|FAULT_FOUND|10|1 success|1 failure
+jpamb.cases.ArrayBoundsProject.safeEmptyArrayGuard:([I)I|SAFE|10|2 success|0 failure
+jpamb.cases.ArrayBoundsProject.unsafeEmptyArray:([I)I|FAULT_FOUND|10|1 success|1 failure

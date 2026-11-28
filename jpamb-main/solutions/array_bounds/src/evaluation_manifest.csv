@@ -33,3 +33,7 @@ jpamb.cases.ArrayBoundsProject.safeNestedRefinement:(II)I,nested_refinement,safe
 jpamb.cases.ArrayBoundsProject.unsafeNestedRefinement:(II)I,nested_refinement,faulty
 jpamb.cases.ArrayBoundsProject.safeAliasGuard:(I)I,alias_guard,safe
 jpamb.cases.ArrayBoundsProject.unsafeAliasGuard:(I)I,alias_guard,faulty
+jpamb.cases.ArrayBoundsProject.safeLoopSum:([I)I,simple_loop,safe
+jpamb.cases.ArrayBoundsProject.unsafeLoopSum:([I)I,simple_loop,faulty
+jpamb.cases.ArrayBoundsProject.safeEmptyArrayGuard:([I)I,empty_array,safe
+jpamb.cases.ArrayBoundsProject.unsafeEmptyArray:([I)I,empty_array,faulty

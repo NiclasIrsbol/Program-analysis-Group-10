@@ -48,6 +48,14 @@ public class ArrayBoundsProject {
   * 10. Index equality:
   *     Can bounds information be transferred between equal index
   *     variables, and is that relation invalidated when one changes?
+  *
+  * 11. Simple loops:
+  *     Can the analysis keep i < array.length through a loop, where
+  *     widening drops the growing upper bound of i?
+  *
+  * 12. Empty arrays:
+  *     Does the analysis require a length check before reading the
+  *     first element of an array that may be empty?
   */
 
   // Pair 1: Transitive relation between two indices and array length
@@ -370,6 +378,54 @@ public class ArrayBoundsProject {
     }
 
     return 0;
+  }
+
+  // Pair 11: Simple loop with strict vs inclusive loop bound
+
+  @Case("([I: 1, 2, 3]) -> ok")
+  @Case("([I: ]) -> ok")
+  @Tag({ARRAY, LOOP})
+  public static int safeLoopSum(int[] array) {
+    int sum = 0;
+
+    for (int i = 0; i < array.length; i++) {
+      sum += array[i];
+    }
+
+    return sum;
+  }
+
+  @Case("([I: 1, 2, 3]) -> out of bounds")
+  @Case("([I: ]) -> out of bounds")
+  @Tag({ARRAY, LOOP})
+  public static int unsafeLoopSum(int[] array) {
+    int sum = 0;
+
+    for (int i = 0; i <= array.length; i++) {
+      sum += array[i];
+    }
+
+    return sum;
+  }
+
+  // Pair 12: First element of a possibly empty array
+
+  @Case("([I: 10, 20]) -> ok")
+  @Case("([I: ]) -> ok")
+  @Tag({ARRAY})
+  public static int safeEmptyArrayGuard(int[] array) {
+    if (array.length > 0) {
+      return array[0];
+    }
+
+    return 0;
+  }
+
+  @Case("([I: 10, 20]) -> ok")
+  @Case("([I: ]) -> out of bounds")
+  @Tag({ARRAY})
+  public static int unsafeEmptyArray(int[] array) {
+    return array[0];
   }
 
 }

@@ -9,6 +9,9 @@ jpamb.cases.ArrayBoundsProject.staleLengthCopy:()I,(),out of bounds,out of bound
 jpamb.cases.ArrayBoundsProject.unsafeJoin:([II)I,"([I: 10, 20, 30], 1)",out of bounds,out of bounds,yes
 jpamb.cases.ArrayBoundsProject.unsafeNestedRefinement:(II)I,"(3, 4)",out of bounds,out of bounds,yes
 jpamb.cases.ArrayBoundsProject.unsafeAliasGuard:(I)I,(4),out of bounds,out of bounds,yes
+jpamb.cases.ArrayBoundsProject.unsafeLoopSum:([I)I,"([I: 1, 2, 3])",out of bounds,out of bounds,yes
+jpamb.cases.ArrayBoundsProject.unsafeLoopSum:([I)I,([I: ]),out of bounds,out of bounds,yes
+jpamb.cases.ArrayBoundsProject.unsafeEmptyArray:([I)I,([I: ]),out of bounds,out of bounds,yes
 jpamb.cases.Arrays.arrayOutOfBounds:()V,(),out of bounds,out of bounds,yes
 jpamb.cases.Arrays.arraySometimesNull:(I)V,(0),out of bounds,out of bounds,yes
 jpamb.cases.Arrays.arraySpellsHello:([C)V,([C: ]),out of bounds,out of bounds,yes
