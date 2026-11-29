@@ -102,7 +102,7 @@ jpamb.cases.Arrays.binarySearch:(I)V,21,4,safe,SAFE,SAFE,
 jpamb.cases.Arrays.binarySearch:(I)V,43,5,safe,UNKNOWN,WARNING,
 jpamb.cases.Arrays.binarySearch:(I)V,49,6,safe,UNKNOWN,SAFE,
 jpamb.cases.Arrays.arraySumIsLarge:([I)V,11,0,safe,UNKNOWN,SAFE,
-jpamb.cases.Calls.generatePrimeArray:(I)[I,14,0,faulty,SAFE,WARNING,
+jpamb.cases.Calls.generatePrimeArray:(I)[I,14,0,faulty,UNKNOWN,WARNING,
 jpamb.cases.Calls.generatePrimeArray:(I)[I,36,1,safe,UNKNOWN,SAFE,
 jpamb.cases.Calls.generatePrimeArray:(I)[I,61,2,safe,UNKNOWN,SAFE,
-jpamb.cases.Calls.allPrimesArePositive:(I)V,13,0,safe,SAFE,UNRESOLVED,invoke static jpamb.cases.Calls.generatePrimeArray:(I)[I
+jpamb.cases.Calls.allPrimesArePositive:(I)V,13,0,safe,UNKNOWN,UNRESOLVED,invoke static jpamb.cases.Calls.generatePrimeArray:(I)[I

@@ -43,7 +43,11 @@ def source_file(methodid):
 def syntactic_verdicts(methodid):
     decoded = jvm.AbsMethodID.decode(methodid)
     try:
-        results = analyse_source(source_file(methodid), decoded)
+        results = analyse_source(
+            source_file(methodid),
+            decoded,
+            include_implicit=True,
+        )
     except SourceMethodNotFoundError:
         logging.getLogger(__name__).warning(
             "%s has no matching source declaration; recording accesses as UNKNOWN",
@@ -99,15 +103,25 @@ def main(argv=None):
             continue
 
         syntactic = last_syntactic[methodid]
+
+        all_offsets = sorted(accesses)
+
         if syntactic is None:
-            syntactic = ["UNKNOWN"] * len(dbm_accesses)
-        else:
-            if len(syntactic) > len(dbm_accesses):
-                raise RuntimeError(
-                    f"{methodid}: syntactic found {len(syntactic)} accesses, "
-                    f"but only {len(dbm_accesses)} accesses are labelled"
-                )
-            syntactic = ["SAFE"] * (len(dbm_accesses) - len(syntactic)) + syntactic
+            syntactic = ["UNKNOWN"] * len(all_offsets)
+
+        if len(syntactic) != len(all_offsets):
+            raise RuntimeError(
+                f"{methodid}: mapping mismatch: "
+                f"{len(syntactic)} source accesses vs "
+                f"{len(all_offsets)} bytecode accesses"
+            )
+
+        verdict_by_offset = dict(zip(all_offsets, syntactic))
+
+        syntactic = [
+            verdict_by_offset[offset]
+            for offset, _ in dbm_accesses
+        ]
 
         for ordinal, ((offset, verdict), syntactic_verdict) in enumerate(
             zip(dbm_accesses, syntactic)

@@ -13,7 +13,7 @@ class SourceMethodNotFoundError(ValueError):
     """Raised when a bytecode method has no matching Java source declaration."""
 
 
-def analyse_source(source, methodid):
+def analyse_source(source, methodid, include_implicit=False):
     """Return one syntactic verdict for each array access in ``methodid``."""
     log = logging.getLogger(__name__)
     JAVA_LANGUAGE = tree_sitter.Language(tree_sitter_java.language())
@@ -89,7 +89,7 @@ def analyse_source(source, methodid):
     array_q = tree_sitter.Query( JAVA_LANGUAGE, "(array_access) @access" )
     captures = tree_sitter.QueryCursor(array_q).captures(body)
 
-    array_accesses = captures.get("access", [])
+    array_accesses = sorted(captures.get("access", []), key=lambda node: node.start_byte)
 
 
     if_q = tree_sitter.Query( JAVA_LANGUAGE, "(if_statement) @if" )
@@ -154,7 +154,22 @@ def analyse_source(source, methodid):
 
         access_results.append("guarded" if guarded else "unknown")
 
-    return access_results
+    if not include_implicit:
+        return access_results
+
+    events = [(access.start_byte, verdict)
+              for access, verdict in zip(array_accesses, access_results)]
+    for node in walk(body):
+        if node.type == "array_initializer":
+            for element in node.named_children:
+                if element.type not in ("line_comment", "block_comment"):
+                    events.append((element.end_byte, "guarded"))
+        elif node.type == "enhanced_for_statement":
+            value = node.child_by_field_name("value")
+            if value is not None:
+                events.append((value.end_byte, "unknown"))
+    events.sort(key=lambda event: event[0])
+    return [verdict for _, verdict in events]
 
 
 def main():
